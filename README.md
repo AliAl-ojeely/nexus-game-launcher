@@ -6,7 +6,7 @@
 
 **Your PC game library, launch controls, artwork, playtime, and save backups — in one desktop app.**
 
-[![Version](https://img.shields.io/badge/Source%20version-2.8.1-9146ff?style=flat-square)](package.json)
+[![Version](https://img.shields.io/badge/Source%20version-2.8.3-9146ff?style=flat-square)](package.json)
 [![Electron](https://img.shields.io/badge/Electron-45-4787d7?logo=electron&style=flat-square)](https://www.electronjs.org/)
 [![Windows](https://img.shields.io/badge/Primary%20platform-Windows-166bc0?logo=windows&style=flat-square)](#platform-support)
 [![Languages](https://img.shields.io/badge/UI-English%20%7C%20Arabic-27ae93?style=flat-square)](#appearance-and-localization)
@@ -20,7 +20,7 @@
 </div>
 
 > [!NOTE]
-> **Source version: 2.8.1.** This maintenance hotfix keeps the v2.8.0 features and fixes Settings scroll/focus behavior when changing Modal Overlay options. A downloaded installer may not yet include every feature described here. Check [Releases](https://github.com/AliAl-ojeely/nexus-game-launcher/releases) for the features and assets of a particular published build.
+> **Source version: 2.8.3.** This stability update improves game identity and edition detection, non-Steam artwork matching, statistics consistency, and the responsive Keyboard Shortcuts layout. It retains the v2.8.1 Settings scroll/focus fix. See the [v2.8.3 release notes](.github/release-notes/v2.8.3.md) for details and known limitations. A downloaded installer may not yet include every feature described here. Check [Releases](https://github.com/AliAl-ojeely/nexus-game-launcher/releases) for the features and assets of a particular published build.
 >
 > Some screenshots in this repository were captured from earlier interface revisions; the application UI may now look different.
 
@@ -72,7 +72,7 @@ Nexus combines multiple providers, but **does not assume that every game has a S
 3. **SteamGridDB** supplies poster/grid, hero/background, logo, and icon artwork. Its fallback lookup can use a **canonical title and release year** for games without a Steam AppID.
 4. Existing valid images and manual artwork are retained instead of being erased by an unsuccessful refresh.
 
-Art selection is conservative: identity checks reject ambiguous results, mismatched release years, sequels, films, soundtracks, and unrelated titles. Downloaded images are checked for supported formats and dimensions before they are saved. Screenshots and trailer media are handled separately from library artwork.
+Art selection is conservative: identity checks reject ambiguous results, mismatched release years, sequels, films, soundtracks, and unrelated titles. Edition-aware matching distinguishes originals, remakes, remasters, and explicitly identified PC ports. RAWG landscape artwork can serve as a validated background fallback. Downloaded images are checked for supported formats and dimensions before they are saved. Screenshots and trailer media are handled separately from library artwork.
 
 The SteamGridDB identity improvement was verified with **Dante's Inferno (2010)**, for which the poster, background, logo, and icon were successfully downloaded during local testing. This is an example, **not a guarantee that artwork is available for every title**.
 
@@ -80,7 +80,7 @@ Use **Refresh Assets** from a game's details page to retry retrieval without del
 
 ### Game statistics and sessions
 
-- Total playtime, session count, average session duration, and per-game/overall views.
+- Total playtime, session count, average session duration, and per-game/overall views. The main statistics cards and daily chart share the selected period and completed-session data; stale refresh results are ignored.
 - Time filters for **Day**, **Week**, **Month**, **6 Months**, and **Year**.
 - Session history, daily and monthly charts, weekday/hour patterns, and top-played games.
 - Export session data to **CSV** or the current dashboard to **PNG**.
@@ -91,6 +91,7 @@ Use **Refresh Assets** from a game's details page to retry retrieval without del
 ### Appearance and localization
 
 - English and Arabic interfaces, including RTL layout for Arabic.
+- Responsive two-column Keyboard Shortcuts window, with a single-column layout on narrow windows.
 - Dark, Darker, and Light appearance options, configurable accent colors, and library layout preferences.
 - Collapsible navigation sidebar and a section-based Settings page: **General**, **Appearance**, **Modal Overlay**, and **Backup & Vault**.
 - Hover and transition styling, including the dedicated Backup button hover polish.
